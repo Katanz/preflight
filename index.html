@@ -457,30 +457,30 @@ details p{max-width:70ch;margin:0 0 1.8em;font-weight:450}
 @media(min-width:901px) and (max-width:1070px){#telegram{font-size:16px;padding:.9em .54em}}
 @media(max-width:640px){.byline{margin-top:1.3em}#telegram{padding:.95em .48em}#draft summary{font-size:15px}}
 @media(max-width:370px){#telegram svg{display:none}.byline div span{font-size:.8em}#pilot .requestPanel{padding-inline:.85em}}
-#testTabs{margin:5% 4% 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid currentColor;scroll-margin-top:1.2em}
-#testTabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:.7em;font-weight:650;letter-spacing:-.02em;line-height:1.18;font-size:clamp(16px,1.56vw,26px);padding:.88em .32em;min-height:48px}
-#testTabs button::after{content:'';position:absolute;inset:auto 0 -1px;height:4px;background:currentColor;transform:scaleX(0);transition:transform .23s var(--ease)}
-#testTabs button[aria-selected=true]::after{transform:scaleX(1)}
-#testTabs button[aria-selected=true]{font-weight:800}
-#testTabs button:hover{background:#ffffff20}
-#testTabs i{width:1.35em;height:.45em;flex:none}
-#testTabs+ #exercise{padding-top:3.6%;align-items:start}
+:is(#testTabs,#reportTabs){margin:5% 4% 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid currentColor;scroll-margin-top:1.2em}
+:is(#testTabs,#reportTabs) button{position:relative;display:flex;align-items:center;justify-content:center;gap:.7em;font-weight:650;letter-spacing:-.02em;line-height:1.18;font-size:clamp(16px,1.56vw,26px);padding:.88em .32em;min-height:48px}
+:is(#testTabs,#reportTabs) button::after{content:'';position:absolute;inset:auto 0 -1px;height:4px;background:currentColor;transform:scaleX(0);transition:transform .23s var(--ease)}
+:is(#testTabs,#reportTabs) button[aria-selected=true]::after{transform:scaleX(1)}
+:is(#testTabs,#reportTabs) button[aria-selected=true]{font-weight:800}
+:is(#testTabs,#reportTabs) button:hover{background:#ffffff20}
+:is(#testTabs,#reportTabs) i{width:1.35em;height:.45em;flex:none}
+:is(#testTabs,#reportTabs)+ #exercise{padding-top:3.6%;align-items:start}
 #exercise .instructions{padding-top:.75em}
 #personal{overflow-wrap:anywhere}
 #answer .caption{padding:.68em .9em;display:inline-flex;align-items:center;gap:.45em;border:1px solid var(--line);border-radius:.5em;margin-bottom:1em;font-weight:680}
 #answer .caption svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 @media(max-width:900px){
- #testTabs{max-width:640px;margin:2.4em auto 0}
- #testTabs+#exercise{padding-top:1.65em}
+ :is(#testTabs,#reportTabs){max-width:640px;margin:2.4em auto 0}
+ :is(#testTabs,#reportTabs)+#exercise{padding-top:1.65em}
  #exercise .instructions{padding:0}
 }
 @media(max-width:640px){
- #testTabs{margin-top:1.65em}
- #testTabs button{font-size:clamp(14px,3.8vw,17px);padding:.8em .22em;flex-direction:column;justify-content:flex-start;gap:.6em;text-wrap:balance}
- #testTabs i{width:1.65em}
- #testTabs+#exercise{padding-top:1.4em}
+ :is(#testTabs,#reportTabs){margin-top:1.65em}
+ :is(#testTabs,#reportTabs) button{font-size:clamp(14px,3.8vw,17px);padding:.8em .22em;flex-direction:column;justify-content:flex-start;gap:.6em;text-wrap:balance}
+ :is(#testTabs,#reportTabs) i{width:1.65em}
+ :is(#testTabs,#reportTabs)+#exercise{padding-top:1.4em}
 }
-@media(max-width:375px){#testTabs{grid-template-columns:1fr .95fr 1.15fr}}
+@media(max-width:375px){:is(#testTabs,#reportTabs){grid-template-columns:1fr .95fr 1.15fr}}
 
 
 /* Header controls */
@@ -837,6 +837,33 @@ h1{font-size:min(6.1vw,101px);letter-spacing:-.033em;line-height:1.07}
 }
 }
 [data-theme=dark] .hero .cta .face .boardingArt > path:first-of-type{stroke:#aec9e1;stroke-width:1.35}
+#report .intro{margin-bottom:1.2em}
+#reportTabs{margin:0 0 2em;max-width:none}
+#report .results{align-items:start;gap:clamp(28px,5vw,86px)}
+#myResult:not([hidden]){margin-bottom:1em;font-size:.95em}
+#report .screen{border:2px solid var(--ink)}
+[data-theme=dark] #report .screen{border-color:#7096b8}
+#report .screen h4{margin:0;line-height:1.22;letter-spacing:-.02em}
+#report .screen p{font-size:.92em;margin:.65em 0 1.2em}
+#seatCounts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,.45vw,9px);align-items:center;text-align:center}
+#seatCounts span{font-size:.8em;font-weight:650}
+#seatCounts b{border-radius:18%;aspect-ratio:1;display:grid;place-items:center;background:var(--line)}
+#seatCounts .window,.seatLegend span:first-child:before{background:#9cd8ff;color:#09152c}
+#seatCounts .middle,.seatLegend span:last-child:before{background:#c3320c;color:#fff}
+.seatLegend{display:flex;justify-content:center;gap:1.4em;font-size:.84em;margin-top:1.1em}
+.seatLegend span:before{content:'';display:inline-block;width:.92em;height:.92em;border-radius:20%;margin-right:.45em;vertical-align:-.05em}
+.sampleAnswers summary{font:670 1em/1.35 var(--type);gap:.65em}
+.sampleAnswers summary b{font-size:.9em;margin-left:auto;white-space:nowrap}
+.sampleAnswers ul{padding:0 0 .4em 1.2em;margin:0;font-size:.91em}
+.sampleAnswers li{margin-bottom:.55em}
+.sampleAnswers li::marker{color:var(--red)}
+#report .hot{cursor:default}
+@media(max-width:900px){#report .results{grid-template-columns:1fr}#reportTabs{margin-bottom:1.3em}#seatCounts{max-width:375px;margin:auto}}
+@media(max-width:640px){.sampleAnswers summary{font-size:.92em;gap:.45em}.sampleAnswers summary:after{font-size:1.25em}#report .intro{font-size:1em}}
+@media(prefers-reduced-motion:no-preference){
+ #seatCounts b[class]{animation:seat-click .33s var(--ease) backwards}
+ .sampleAnswers details[open] ul{animation:stageIn .28s var(--ease)}
+}
 </style></head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -918,19 +945,65 @@ h1{font-size:min(6.1vw,101px);letter-spacing:-.033em;line-height:1.07}
 
 <section id="report" class="wrap section">
 <h2>Пример отчёта</h2>
-<p class="intro">Данные десяти пассажиров вымышлены. Ваш результат показан отдельно.</p>
+<p class="intro">В примере участвуют 10 вымышленных пассажиров. Ваши ответы не влияют на цифры.</p>
 <div id="myResult" hidden></div>
-<div class="results">
+<div id="reportTabs" class="ticks" role="tablist" aria-label="Примеры отчётов">
+<button type="button" id="rClick" role="tab" aria-selected="true" aria-controls="clickReport"><i class="on" aria-hidden="true"></i>Первый клик</button>
+<button type="button" id="rPath" role="tab" aria-selected="false" aria-controls="prototypeReport" tabindex="-1"><i aria-hidden="true"></i>Прототип</button>
+<button type="button" id="rText" role="tab" aria-selected="false" aria-controls="meaningReport" tabindex="-1"><i aria-hidden="true"></i>Понимание текста</button>
+</div>
+<div class="results" id="clickReport" role="tabpanel" aria-labelledby="rClick" tabindex="0">
 <div class="map"><div class="route"><strong>Москва <svg aria-hidden="true"><use href="#arrow"/></svg> Казань</strong><span>PF-001</span></div><div class="time"><span>18 апреля</span><span>10:20 – 11:50</span></div>
 <div class="hot" data-area="seat">Место 14B</div><div class="hot" data-area="service">Услуги</div><div class="hot" data-area="luggage">Багаж</div><div class="hot" data-area="check">Регистрация на рейс</div></div>
 <div class="evidence">
 <div class="serial">Карта первых кликов</div>
 <h3>6 из 10 начали с кнопки «Место 14B»</h3>
-<p>Трое выбрали «Услуги», один — регистрацию. В итоге 8 из 10 пересели к окну без подсказок.</p>
+<p>Трое открыли «Услуги», один выбрал регистрацию на рейс. Никто не начал с раздела «Багаж».</p>
 <blockquote>«Я думала, что 14B просто показывает, где я сижу».</blockquote><small>Пример ответа участника</small>
 <h4>Что стоит проверить</h4>
 <p>Назовём кнопку «Изменить место». Проверим, станут ли на неё нажимать чаще.<br><a class="pilotNext" href="#pilot">Обсудить бесплатный пилот →</a></div>
-</div></section>
+</div>
+<div class="results" id="prototypeReport" role="tabpanel" aria-labelledby="rPath" tabindex="0" hidden>
+  <div class="screen sampleSeats">
+    <h4>Какие места выбрали</h4>
+    <p>Цифра на месте показывает, сколько человек его выбрали.</p>
+    <div id="seatCounts"></div>
+    <div class="seatLegend"><span>У окна</span><span>В середине</span></div>
+  </div>
+  <div class="evidence">
+    <div class="serial">Задание в прототипе</div>
+    <h3>8 из 10 пересели к окну без подсказки</h3>
+    <p>Все 10 открыли схему салона. Девять выбрали место у окна, одному из них помогла подсказка. Ещё один участник выбрал 12B в середине ряда.</p>
+    <blockquote>«Я думал, что 12B у окна».</blockquote><small>Ответ участника, выбравшего 12B</small>
+    <h4>Что стоит проверить</h4>
+    <p>Отметим окна по краям схемы. Проверим, станет ли проще найти место у окна без подсказки.</p>
+    <a class="pilotNext" href="#pilot">Обсудить бесплатный пилот →</a>
+  </div>
+</div>
+<div class="results" id="meaningReport" role="tabpanel" aria-labelledby="rText" tabindex="0" hidden>
+  <div class="screen sampleAnswers">
+    <h4>Что откроется при нажатии на «Место 14B»?</h4>
+    <p>Раскройте группу, чтобы прочитать ответы.</p>
+    <details open><summary><span>Выбор другого места</span><b>6 из 10</b></summary>
+      <ul><li>Схема салона со свободными местами.</li><li>Смогу пересесть к окну.</li><li>Можно будет выбрать другое кресло.</li><li>Откроется карта с местами на рейсе.</li><li>Покажут, куда можно пересесть.</li><li>Выбор нового места.</li></ul>
+    </details>
+    <details><summary><span>Сведения о месте 14B</span><b>3 из 10</b></summary>
+      <ul><li>Покажут, где я сижу.</li><li>Увижу, у окна моё место или у прохода.</li><li>Описание кресла и сколько места для ног.</li></ul>
+    </details>
+    <details><summary><span>Ничего не откроется</span><b>1 из 10</b></summary>
+      <ul><li>Я думала, что 14B просто показывает, где я сижу.</li></ul>
+    </details>
+  </div>
+  <div class="evidence">
+    <div class="serial">Понимание текста</div>
+    <h3>4 из 10 не ожидали, что здесь можно пересесть</h3>
+    <p>Трое ждали подробностей о своём месте. Ещё один человек принял кнопку за обычную надпись.</p>
+    <h4>Что стоит проверить</h4>
+    <p>Оставим номер 14B и добавим рядом «Изменить место». Спросим у новых участников, что произойдёт при нажатии.</p>
+    <a class="pilotNext" href="#pilot">Обсудить бесплатный пилот →</a>
+  </div>
+</div>
+</section>
 <section class="process" id="types"><div class="wrap section">
 <h2>Что можно проверить</h2>
 
@@ -1070,6 +1143,43 @@ tabs.forEach((tab,i)=>{
     if(to!==undefined){e.preventDefault();selectTab(to)}
   });
 });
+const reportTabs=Array.from($('reportTabs').querySelectorAll('[role=tab]'));
+function selectReport(index,focus=false){
+  reportTabs.forEach((tab,i)=>{
+    const selected=i===index;
+    tab.setAttribute('aria-selected',String(selected));
+    tab.tabIndex=selected?0:-1;
+    tab.querySelector('i').classList.toggle('on',selected);
+    $(tab.getAttribute('aria-controls')).hidden=!selected;
+  });
+  if(focus)reportTabs[index].focus({preventScroll:true});
+}
+reportTabs.forEach((tab,i)=>{
+  tab.onclick=()=>selectReport(i,true);
+  tab.onkeydown=e=>{
+    const n=reportTabs.length;
+    const target={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+    if(target!==undefined){e.preventDefault();selectReport(target,true)}
+  };
+});
+// The ten sample bookings are independent of the visitor's choice.
+const sampleSeats={'12A':3,'12B':1,'13F':2,'14A':1,'14F':2,'15A':1};
+const counts=$('seatCounts');
+counts.setAttribute('role','img');
+counts.setAttribute('aria-label',Object.entries(sampleSeats).map(([id,count])=>id+' — '+count).join(', '));
+for(let row=11;row<=15;row++){
+  for(const col of 'ABC DEF'){
+    const label=row===11||col===' ';
+    const cell=document.createElement(label?'span':'b');
+    if(label)cell.textContent=row===11?col:row;
+    else if(sampleSeats[row+col]){
+      cell.className='AF'.includes(col)?'window':'middle';
+      cell.textContent=sampleSeats[row+col];
+    }
+    counts.append(cell);
+  }
+}
+
 function clearReport(){
   $('myResult').hidden=true;$('myResult').replaceChildren();
 }
@@ -1131,18 +1241,20 @@ function finish(text){
   clearReport();
   if(items.length){
     const title=document.createElement('strong');
-    title.textContent='Ваш результат'+(confirmed?' — место '+confirmed+(success?' у окна':' в середине ряда'):'');
+    title.textContent='Ваш результат'+(confirmed?' — место '+confirmed+(success?' у окна':/[CD]$/.test(confirmed)?' у прохода':' в середине ряда'):'');
     $('myResult').append(title);
     for(const entry of items){
       const p=document.createElement('p');p.textContent=entry;$('myResult').append(p);
     }
     $('myResult').hidden=false;
   }
+  selectReport(first?0:confirmed?1:text?2:0);
   show(3);
 }
 $('answer').onsubmit=e=>{e.preventDefault();finish($('phrase').value.trim())};
 $('skipQ').onclick=()=>finish('');
 $('again').onclick=()=>{
+  selectReport(0);
   chosen=confirmed=first='';usedHint.fill(false);$('phrase').value='';clearReport();
   document.querySelectorAll('#rows [aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));
   $('confirm').disabled=true;$('confirm').textContent='Сохранить выбор';show(0);
