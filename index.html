@@ -552,6 +552,31 @@ details p{max-width:70ch;margin:0 0 1.8em;font-weight:450}
 @media(min-width:901px) and (max-width:1070px){#telegram{font-size:16px;padding:.9em .54em}}
 @media(max-width:640px){.byline{margin-top:1.3em}#telegram{padding:.95em .48em}#draft summary{font-size:15px}}
 @media(max-width:370px){#telegram svg{display:none}.byline div span{font-size:.8em}#pilot .requestPanel{padding-inline:.85em}}
+#testTabs{margin:5% 4% 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid currentColor;scroll-margin-top:1.2em}
+#testTabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:.7em;font-weight:650;letter-spacing:-.02em;line-height:1.18;font-size:clamp(16px,1.56vw,26px);padding:.88em .32em;min-height:48px}
+#testTabs button::after{content:'';position:absolute;inset:auto 0 -1px;height:4px;background:currentColor;transform:scaleX(0);transition:transform .23s var(--ease)}
+#testTabs button[aria-selected=true]::after{transform:scaleX(1)}
+#testTabs button[aria-selected=true]{font-weight:800}
+#testTabs button:hover{background:#ffffff20}
+#testTabs i{width:1.35em;height:.45em;flex:none}
+#testTabs+ #exercise{padding-top:3.6%;align-items:start}
+#exercise .instructions{padding-top:.75em}
+#personal{overflow-wrap:anywhere}
+#answer .caption{padding:.68em .9em;display:inline-flex;align-items:center;gap:.45em;border:1px solid var(--line);border-radius:.5em;margin-bottom:1em;font-weight:680}
+#answer .caption svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+@media(max-width:900px){
+ #testTabs{max-width:640px;margin:2.4em auto 0}
+ #testTabs+#exercise{padding-top:1.65em}
+ #exercise .instructions{padding:0}
+}
+@media(max-width:640px){
+ #testTabs{margin-top:1.65em}
+ #testTabs button{font-size:clamp(14px,3.8vw,17px);padding:.8em .22em;flex-direction:column;justify-content:flex-start;gap:.6em;text-wrap:balance}
+ #testTabs i{width:1.65em}
+ #testTabs+#exercise{padding-top:1.4em}
+}
+@media(max-width:375px){#testTabs{grid-template-columns:1fr .95fr 1.15fr}}
+
 
 /* Header controls */
 :root{color-scheme:light;--ease:cubic-bezier(.2,.8,.2,1)}
@@ -845,9 +870,13 @@ header{gap:clamp(12px,1.95vw,34px)}
 <h2>Выберите место у окна</h2><p>Вы летите из Москвы в Казань. Сейчас у вас место 14B. Попробуйте поменять его на место у окна.</p></div>
 <div class="stub"><div><small>Рейс</small>PF-001</div><div><small>Сектор</small>Демо</div></div><div class="barcode" aria-hidden="true"></div>
 </div>
-<div class="exercise" id="exercise">
+<div id="testTabs" class="ticks" role="tablist" aria-label="Виды проверки">
+<button type="button" id="clickTab" role="tab" aria-selected="true" aria-controls="exercise"><i class="on" aria-hidden="true"></i>Первый клик</button>
+<button type="button" id="pathTab" role="tab" aria-selected="false" aria-controls="exercise" tabindex="-1"><i aria-hidden="true"></i>Прототип</button>
+<button type="button" id="textTab" role="tab" aria-selected="false" aria-controls="exercise" tabindex="-1"><i aria-hidden="true"></i>Понимание текста</button>
+</div>
+<div class="exercise" id="exercise" role="tabpanel" aria-labelledby="clickTab">
 <div class="instructions">
-<div class="ticks" aria-hidden="true"><i></i><i></i><i></i></div>
 <h3 id="stageTitle" tabindex="-1">Куда нажмёте сначала?</h3>
 <p id="stageTip">Нажмите на макете бронирования. В отчёте вы увидите свой первый клик, даже если позже выберете другой раздел.</p>
 <div id="assist"><button class="under" id="hint">Показать подсказку</button><p id="clue" role="status"></p></div>
@@ -869,7 +898,7 @@ header{gap:clamp(12px,1.95vw,34px)}
 <div class="key"><span>Свободно</span><span>Занято</span><span>Ваше место</span></div>
 <button id="confirm" disabled>Сохранить выбор</button>
 </div>
-<form id="answer" hidden><label for="phrase">Когда вы впервые увидели «Место 14B», что, по-вашему, означала эта надпись?</label>
+<form id="answer" hidden><div class="caption"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4l2 11h10v4H8zM4 12l1 7q.2 2 3 2h11"/></svg>Место 14B</div><label for="phrase">Что вы ожидаете увидеть, если нажмёте на «Место 14B»?</label>
 
 <textarea id="phrase" rows="3" maxlength="400" placeholder="Ответьте своими словами"></textarea>
 <button type="submit">Завершить тест</button><button type="button" class="skipQ" id="skipQ">Пропустить вопрос</button>
@@ -971,7 +1000,7 @@ header{gap:clamp(12px,1.95vw,34px)}
 <span class="monogram" aria-hidden="true">АС</span>
 <div><strong>Андрей Сивов</strong><span>Автор и разработчик Preflight</span> <a class="authorLink" href="https://t.me/katanz" target="_blank" rel="noopener noreferrer">@katanz</a></div>
 </div>
-<p>Я начал работать над Preflight в Регарде, чтобы проверять спорные решения на макетах до разработки. Первые пилоты с другими командами провожу лично.</p>
+<p>Я создаю Preflight, чтобы команды могли проверить спорные решения на макетах до начала разработки. Первые пилоты с другими командами провожу лично.</p>
 <dl>
 <dt>С чего начнём</dt><dd>Вы выберете один сценарий и подготовите обезличенный макет. Вместе составим задание и запустим проверку. Вы пригласите 5–10 участников.</dd>
 <dt>Сколько времени заложить</dt><dd>Ориентир — 3–5 рабочих дней. На обсуждение задачи и разбор результатов понадобится около часа вашего времени. Подготовка макета и поиск участников займут дополнительное время.</dd>
@@ -1013,26 +1042,52 @@ for(const [id,dots] of Object.entries(data)){
 }
 const stages=['booking','seats','answer','finish'];
 const titles=[$('stageTitle').textContent,'Выберите новое место','Как вы поняли подпись?','Теперь взгляните на отчёт'];
-const tips=[$('stageTip').textContent,'Выберите свободное место у окна и подтвердите выбор. Подсказка в демо доступна по запросу.','Так команда проверяет, понятно ли название кнопки. Ваш ответ останется в этой вкладке.','Сравните свой первый клик с тем, как начали задание участники из примера.'];
-let first='',chosen='',helped=false,stage=0;
-function show(n,focus=true){
+const tips=[$('stageTip').textContent,'Выберите свободное место у окна и подтвердите выбор.','Представьте, что вы открыли бронирование. Что вам говорит подпись на экране?','Сравните свои действия с примером отчёта. В нём собраны результаты десяти вымышленных участников.'];
+const tabs=[...$('testTabs').querySelectorAll('[role=tab]')];
+const hints=['В бронировании нажмите на «Место 14B».','У окна расположены места A и F.'];
+let first='',chosen='',confirmed='',stage=0;
+const usedHint=[false,false];
+function show(n,advance=true){
   stages.forEach((s,i)=>$(s).hidden=n!==i);
   $('stageTitle').textContent=titles[n];$('stageTip').textContent=tips[n];
-  document.querySelectorAll('.ticks i').forEach((el,i)=>el.classList.toggle('on',i<=n));
+  tabs.forEach((tab,i)=>{
+    const selected=n===i;
+    tab.setAttribute('aria-selected',String(selected));
+    tab.tabIndex=selected||(n===3&&i===0)?0:-1;
+    tab.querySelector('i').classList.toggle('on',selected);
+  });
+  const panel=$('exercise');
+  panel.setAttribute('role',n===3?'region':'tabpanel');
+  panel.setAttribute('aria-labelledby',n===3?'stageTitle':tabs[n].id);
   stage=n;$('branch').hidden=true;$('assist').hidden=n>1;
-  $('again').hidden=n===0&&!first&&!helped;
-  $('clue').textContent='';$('hint').hidden=false;
-  if(focus){
+  $('again').hidden=n===0&&!first&&!chosen&&!usedHint.some(Boolean)&&!$('phrase').value;
+  $('clue').textContent=usedHint[n]?hints[n]+' В отчёте отметим, что вы запросили помощь.':'';
+  $('hint').hidden=!!usedHint[n];
+  if(advance){
     $('stageTitle').focus({preventScroll:true});
-    const box=$('exercise').getBoundingClientRect();
-    if(box.top<0||box.bottom>innerHeight) $('exercise').scrollIntoView({block:'start'});
+    const box=panel.getBoundingClientRect();
+    if($('testTabs').getBoundingClientRect().top<0||box.bottom>innerHeight)$('testTabs').scrollIntoView({block:'start'});
   }
 }
+function selectTab(i){
+  show(i,false);tabs[i].focus({preventScroll:true});
+}
+tabs.forEach((tab,i)=>{
+  tab.addEventListener('click',()=>selectTab(i));
+  tab.addEventListener('keydown',e=>{
+    const to={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];
+    if(to!==undefined){e.preventDefault();selectTab(to)}
+  });
+});
+function clearReport(){
+  $('myResult').hidden=true;$('myResult').replaceChildren();
+}
+$('phrase').addEventListener('input',clearReport);
 $('booking').addEventListener('click',e=>{
   const button=e.target.closest('button');
   if(!button)return;
   const key=button.dataset.key;
-  first ||= key;
+  if(!first){first=key;clearReport()}
   $('again').hidden=false;
   if(key==='seat'){show(1);return}
   $('booking').hidden=true;$('branch').hidden=false;$('branchName').textContent=areas[key];
@@ -1041,8 +1096,8 @@ $('booking').addEventListener('click',e=>{
 });
 $('goBack').onclick=()=>{ $('branch').hidden=true;$('booking').hidden=false;$('booking').querySelector('button').focus() };
 $('hint').onclick=()=>{
-  helped=true;$('again').hidden=false;$('hint').hidden=true;
-  $('clue').textContent=(stage===0?'В бронировании нажмите на «Место 14B».':'У окна расположены места A и F.')+' В отчёте отметим, что вы запросили помощь.';
+  usedHint[stage]=true;$('again').hidden=false;$('hint').hidden=true;clearReport();
+  $('clue').textContent=hints[stage]+' В отчёте отметим, что вы запросили помощь.';
 };
 for(let n=12;n<=15;n++){
   for(const letter of 'ABC DEF'){
@@ -1058,34 +1113,46 @@ for(let n=12;n<=15;n++){
     if(!btn.disabled) btn.setAttribute('aria-pressed','false');
     btn.addEventListener('click',()=>{
       document.querySelectorAll('#rows [aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
-      chosen=label;$('confirm').disabled=false;$('confirm').textContent='Выбрать место '+label;
+      chosen=label;confirmed='';clearReport();$('confirm').disabled=false;$('confirm').textContent='Выбрать место '+label;
     });
     $('rows').append(btn);
   }
 }
 $('confirm').onclick=()=>{
   if(!chosen)return;
-  show(2);
+  confirmed=chosen;clearReport();show(2);
 };
 function finish(text){
-  const success=/[AF]$/.test(chosen), count=data[first].length;
-  const outcome=success?'Вы выбрали место у окна':'Место '+chosen+' не у окна';
-  const compare=count===0?'В примере никто не начал с этой кнопки.':'В примере так же начали '+count+' из 10 участников.';
-  const verdict=success?(helped?'Задание выполнено с подсказкой.':'Вы справились без подсказок.'):'Задание не выполнено.'+(helped?' Вы запросили подсказку.':'');
-  $('outcome').textContent=outcome;
-  const line='Первый клик — «'+areas[first]+'». '+compare+' '+verdict;
-  $('personal').textContent=line;
-  $('myResult').hidden=false;
-  const title=document.createElement('strong');title.textContent='Ваш результат — место '+chosen+(success?' у окна':' в середине ряда');
-  const desc=document.createElement('p');desc.textContent=line;
-  $('myResult').replaceChildren(title,desc);
-  if(text){const comment=document.createElement('p');comment.textContent='Ваш ответ — «'+text+'».';$('myResult').append(comment)}
+  const success=/[AF]$/.test(confirmed);
+  const items=[];
+  if(first){
+    const count=data[first].length;
+    const comparison=count?'В примере так же начали '+count+' из 10 участников.':'В примере никто не начал с этой кнопки.';
+    items.push('Первый клик — «'+areas[first]+'». '+comparison);
+  }
+  if(confirmed){
+    const helped=usedHint[1]||(first&&usedHint[0]);
+    items.push(success?(helped?'Задание выполнено с подсказкой.':'Вы справились без подсказок.'):'Задание не выполнено.'+(helped?' Вы запросили подсказку.':''));
+  }else if(first&&usedHint[0])items.push('Вы запросили подсказку.');
+  if(text)items.push('Ваш ответ — «'+text+'».');
+  $('outcome').textContent=confirmed?(success?'Вы выбрали место у окна':'Место '+confirmed+' не у окна'):items.length?'Ваш результат':'Пример отчёта';
+  $('personal').textContent=items.join(' ')||'Вы пропустили задание. Можно открыть другую вкладку или посмотреть пример отчёта.';
+  clearReport();
+  if(items.length){
+    const title=document.createElement('strong');
+    title.textContent='Ваш результат'+(confirmed?' — место '+confirmed+(success?' у окна':' в середине ряда'):'');
+    $('myResult').append(title);
+    for(const entry of items){
+      const p=document.createElement('p');p.textContent=entry;$('myResult').append(p);
+    }
+    $('myResult').hidden=false;
+  }
   show(3);
 }
 $('answer').onsubmit=e=>{e.preventDefault();finish($('phrase').value.trim())};
 $('skipQ').onclick=()=>finish('');
 $('again').onclick=()=>{
-  chosen=first='';helped=false;$('phrase').value='';$('myResult').hidden=true;$('myResult').textContent='';
+  chosen=confirmed=first='';usedHint.fill(false);$('phrase').value='';clearReport();
   document.querySelectorAll('#rows [aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));
   $('confirm').disabled=true;$('confirm').textContent='Сохранить выбор';show(0);
 };
